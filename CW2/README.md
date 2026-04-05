@@ -25,7 +25,18 @@ This coursework applies large language models to realistic tasks, including fine
 | **Training Time** | 304.39s | 156.05s (49% faster) |
 | **Trainable Parameters** | 66.95M | 739K (99% reduction) |
 
-**Key Insight:** Full fine-tuning achieved higher performance by adapting all model parameters. LoRA provided a compelling trade-off, reducing training time by nearly half while maintaining competitive performance with significantly fewer learnable parameters.
+**Insight:** Full fine-tuning achieved higher performance by adapting all model parameters. LoRA provided a compelling trade-off, reducing training time by nearly half while maintaining competitive performance with significantly fewer learnable parameters.
+
+### RAG System: Baseline vs RAG-Augmented
+
+| Metric | Baseline | RAG-Augmented | Improvement |
+|--------|----------|---------------|------------|
+| **ROUGE-L** | 0.0815 | 0.6949 | 8.5× better |
+| **Semantic Similarity** | 0.4379 | 0.7810 | 78% improvement |
+| **Retrieval Recall@3** | — | 0.865 | — |
+| **End-to-End Latency (s)** | 1.41 | 5.50 | +290% |
+
+**Insight:** RAG substantially improved answer quality (8.5× improvement in ROUGE-L) by leveraging retrieved context, with strong semantic similarity gains. Trade-off: increased latency due to retrieval overhead, but improved factuality and relevance justify the cost for QA applications.
 
 ## Components Implemented
 
